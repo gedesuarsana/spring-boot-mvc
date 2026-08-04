@@ -87,12 +87,23 @@ public class HomeController {
     @Operation(summary = "saving product", description = "this is api forsaving product")
     @ApiResponse(responseCode = "200", description = "ok lestgo")
     @ApiResponse(responseCode = "500", description = "internal server error")
-    @PostMapping(path = "/save")
+    @PostMapping(path = "/save", produces = "application/json", consumes = "application/json")
     public ResponseEntity<ProductDto> insertProduct(@RequestBody ProductDto productDto) {
         Product product = Product.builder().price(productDto.getPrice()).category(productDto.getCategory()).name(productDto.getName()).description(productDto.getDescription()).build();
         Product result = productService.saveProduct(product);
         ProductDto output = ProductDto.builder().name(result.getName()).category(result.getCategory()).price(result.getPrice()).description(result.getDescription()).build();
         return ResponseEntity.ok(output);
+    }
+
+
+    @Operation(summary = "get all product", description = "this api is using for get all product")
+    @ApiResponse(responseCode = "200", description = "ok success")
+    @ApiResponse(responseCode = "500", description = "internal server error")
+    @GetMapping(path = "/products")
+    public ResponseEntity<List<ProductDto>> getAllProduct() {
+        List<Product> productList = productService.getAllProduct();
+        List<ProductDto> productDtoList = productList.stream().map((product) -> ProductDto.builder().name(product.getName()).price(product.getPrice()).category(product.getCategory()).build()).toList();
+        return ResponseEntity.ok(productDtoList);
     }
 
 

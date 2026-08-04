@@ -6,6 +6,8 @@ import com.gedespace.gedemvc.services.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class ProductServiceImpl implements ProductService {
     @Autowired
@@ -14,4 +16,9 @@ public class ProductServiceImpl implements ProductService {
     public Product saveProduct(Product product) {
         return productRepository.save(product);
     }
+
+    public List<Product> getAllProduct(){
+        return  productRepository.findAll();
+    }
+
 }
