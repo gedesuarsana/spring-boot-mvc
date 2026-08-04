@@ -2,25 +2,33 @@ package com.gedespace.gedemvc.controllers;
 
 import com.gedespace.gedemvc.dto.HomeDto;
 import com.gedespace.gedemvc.dto.PeopleDto;
+import com.gedespace.gedemvc.dto.ProductDto;
+import com.gedespace.gedemvc.entity.Product;
 import com.gedespace.gedemvc.models.Home;
 import com.gedespace.gedemvc.models.People;
+import com.gedespace.gedemvc.services.ProductService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 @RestController
 @RequestMapping("/home")
-@Tag(name="Home Controller",description = "managing home controller") // Groups endpoints
+@Tag(name = "Home Controller", description = "managing home controller") // Groups endpoints
 public class HomeController {
 
+    @Autowired
+    ProductService productService;
 
+    @Operation(summary = "this is use for get home", description = "for getting home data by search in the system")
+    @ApiResponse(responseCode = "200", description = "success")
+    @ApiResponse(responseCode = "404", description = "not found")
     @GetMapping(produces = "application/json")
     public ResponseEntity<HomeDto> getHome() {
         People firstPeople = new People();
@@ -39,10 +47,13 @@ public class HomeController {
         HomeDto homeDto = new HomeDto();
         homeDto.setHome(home);
 
-        return  new ResponseEntity<>(homeDto, HttpStatus.OK);
+        return new ResponseEntity<>(homeDto, HttpStatus.OK);
     }
 
 
+    @Operation(summary = "this is use for get people", description = "for getting people data")
+    @ApiResponse(responseCode = "200", description = "success")
+    @ApiResponse(responseCode = "404", description = "not found")
     @GetMapping(value = "/people", produces = "application/json")
 
     public ResponseEntity<PeopleDto> getPeopleByName(@RequestParam String name) {
@@ -58,19 +69,30 @@ public class HomeController {
     }
 
 
-
-    @Operation(summary = "insert for people",description = "inserting many people at one home")
-    @ApiResponse(responseCode = "200",description = "success bro")
-    @ApiResponse(responseCode="500",description = "failed")
-    @PostMapping(path="/people/insert", consumes = "application/json",produces = "application/json")
-    public ResponseEntity<HomeDto> insertPeople(@RequestBody PeopleDto peopleDto){
+    @Operation(summary = "insert for people", description = "inserting many people at one home")
+    @ApiResponse(responseCode = "200", description = "success bro")
+    @ApiResponse(responseCode = "500", description = "failed")
+    @PostMapping(path = "/people/insert", consumes = "application/json", produces = "application/json")
+    public ResponseEntity<HomeDto> insertPeople(@RequestBody PeopleDto peopleDto) {
         HomeDto homeDto = new HomeDto();
         Home home = new Home();
         home.setName("Insert House");
         home.setLevel(30);
         home.setPeopleList(Arrays.asList(peopleDto.getPeople()));
         homeDto.setHome(home);
-        return new ResponseEntity<>(homeDto,HttpStatus.OK);
+        return new ResponseEntity<>(homeDto, HttpStatus.OK);
+    }
+
+
+    @Operation(summary = "saving product", description = "this is api forsaving product")
+    @ApiResponse(responseCode = "200", description = "ok lestgo")
+    @ApiResponse(responseCode = "500", description = "internal server error")
+    @PostMapping(path = "/save")
+    public ResponseEntity<ProductDto> insertProduct(@RequestBody ProductDto productDto) {
+        Product product = Product.builder().price(productDto.getPrice()).category(productDto.getCategory()).name(productDto.getName()).description(productDto.getDescription()).build();
+        Product result = productService.saveProduct(product);
+        ProductDto output = ProductDto.builder().name(result.getName()).category(result.getCategory()).price(result.getPrice()).description(result.getDescription()).build();
+        return ResponseEntity.ok(output);
     }
 
 
