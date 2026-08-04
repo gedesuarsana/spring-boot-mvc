@@ -1,9 +1,18 @@
 package com.gedespace.gedemvc.models;
 
+
+import io.swagger.v3.oas.annotations.media.Schema;
+
+@Schema(description = "people")
 public class People {
+
+    @Schema(description = "name",example = "name sample")
     private String name;
+    @Schema(description = "height",example = "height sample")
     private int height;
+    @Schema(description = "weight",example = "weight sample")
     private int weight;
+    @Schema(description = "age",example = "age sample")
     private int age;
 
     public String getName() {

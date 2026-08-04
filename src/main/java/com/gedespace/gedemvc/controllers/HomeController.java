@@ -8,6 +8,8 @@ import com.gedespace.gedemvc.models.Home;
 import com.gedespace.gedemvc.models.People;
 import com.gedespace.gedemvc.services.ProductService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,7 +29,7 @@ public class HomeController {
     ProductService productService;
 
     @Operation(summary = "this is use for get home", description = "for getting home data by search in the system")
-    @ApiResponse(responseCode = "200", description = "success")
+    @ApiResponse(responseCode = "200", description = "success",content = @Content(schema = @Schema(implementation = HomeDto.class)))
     @ApiResponse(responseCode = "404", description = "not found")
     @GetMapping(produces = "application/json")
     public ResponseEntity<HomeDto> getHome() {
