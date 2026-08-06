@@ -21,4 +21,9 @@ public class ProductServiceImpl implements ProductService {
         return  productRepository.findAll();
     }
 
+    public void deleteAllProducts(){
+        productRepository.deleteAll();
+    }
+
+
 }

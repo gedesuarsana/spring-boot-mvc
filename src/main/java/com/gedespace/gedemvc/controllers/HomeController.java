@@ -109,4 +109,13 @@ public class HomeController {
     }
 
 
+
+    @Operation(summary = "delete all product", description = "this api is using for delete all product")
+    @ApiResponse(responseCode = "200", description = "ok success")
+    @GetMapping(path = "/products/delete")
+    public void deleteAllProduct() {
+        productService.deleteAllProducts();
+    }
+
+
 }
